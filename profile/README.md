@@ -1,6 +1,6 @@
 # 🚀 Nine Thousand Models
 
-### Production-Ready MLOps Platform for Training, Deploying, and Managing 9000+ Models!  
+### MLOps Workflows for Training, Deploying, and Managing 9000+ Models!  
 
 ![9000-models](https://upload.wikimedia.org/wikipedia/en/9/9f/Over_9000%21.png)
 
