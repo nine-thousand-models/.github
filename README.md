@@ -4,6 +4,14 @@
 
 This shows the actual Tekton pipeline flows across all nine-thousand repositories.
 
+## 🎨 Color Legend
+- 🟦 **Blue** - Git Repositories (nine-thousand-*)
+- 🟨 **Yellow** - Tekton Pipelines (nine-thousand-pipeline)
+- 🟩 **Green** - Kubeflow & ML Operations
+- 🟪 **Purple** - GitOps & Deployment
+- 🟧 **Orange** - Security & Compliance
+- ⚪ **White** - External Systems (S3, Container Registry)
+
 ## 🔄 Flow 1: KFP Pipeline Deployment
 **Trigger**: Changes to nine-thousand-kfp repository
 
@@ -19,14 +27,14 @@ graph TD
     
     PIPELINE_CR -->|Deploys to| KUBEFLOW[🧠 Kubeflow Platform<br/>Pipeline Available for Execution]
     
-    style KFP fill:#e8f5e8
-    style FANOUT fill:#fff3e0
-    style DEPLOY fill:#fff3e0
-    style CLONE fill:#f1f8e9
-    style VERSION_CHECK fill:#e1f5fe
-    style COMPILE fill:#e8f5e8
-    style PIPELINE_CR fill:#f3e5f5
-    style KUBEFLOW fill:#e1f5fe
+    style KFP fill:#cce7ff
+    style FANOUT fill:#fff2cc
+    style DEPLOY fill:#fff2cc
+    style CLONE fill:#fff2cc
+    style VERSION_CHECK fill:#fff2cc
+    style COMPILE fill:#d5e8d4
+    style PIPELINE_CR fill:#d5e8d4
+    style KUBEFLOW fill:#d5e8d4
 ```
 
 ## 🔄 Flow 2: Data Versioning & Model Updates
@@ -44,12 +52,12 @@ graph TD
     DVC_TASK -->|2. Updates model JSONs<br/>with new DVC hashes| MODEL_REPO
     DVC_TASK -->|3. Commits changes| MODEL_REPO
     
-    style S3_RAW fill:#f1f8e9
-    style DVC_PIPELINE fill:#fff3e0
-    style DATA_REPO fill:#f1f8e9
-    style MODEL_REPO fill:#f3e5f5
-    style DVC_TASK fill:#e8f5e8
-    style S3_DVC fill:#f1f8e9
+    style S3_RAW fill:#ffffff
+    style DVC_PIPELINE fill:#fff2cc
+    style DATA_REPO fill:#cce7ff
+    style MODEL_REPO fill:#cce7ff
+    style DVC_TASK fill:#fff2cc
+    style S3_DVC fill:#ffffff
 ```
 
 ## 🔄 Flow 3: Model Training (Two Triggers)
@@ -59,6 +67,10 @@ graph TD
 graph LR
     MODEL_CHANGE[🤖 nine-thousand-models<br/>Model JSON Updated] -->|GitHub webhook| FANOUT_MODEL[🔄 fan-out-github-trigger<br/>nine-thousand-pipeline]
     FANOUT_MODEL -->|For each changed model| TRAINING[🧠 ct-pipeline<br/>Model Training]
+    
+    style MODEL_CHANGE fill:#cce7ff
+    style FANOUT_MODEL fill:#fff2cc
+    style TRAINING fill:#d5e8d4
 ```
 
 ### 3B: Data-Driven Model Retraining  
@@ -67,6 +79,11 @@ graph LR
     S3_DATA_CHANGE[☁️ S3 Data Change] -->|S3 Event| RETRAIN_PIPELINE[🔄 s3-model-retrain-pipeline<br/>nine-thousand-pipeline]
     RETRAIN_PIPELINE -->|Analyzes dependencies| LOOKUP[📋 s3-model-lookup-task]
     LOOKUP -->|For each affected model| TRAINING[🧠 ct-pipeline<br/>Model Training]
+    
+    style S3_DATA_CHANGE fill:#ffffff
+    style RETRAIN_PIPELINE fill:#fff2cc
+    style LOOKUP fill:#fff2cc
+    style TRAINING fill:#d5e8d4
 ```
 
 ## 🔄 Flow 4: Model Training & Deployment
@@ -92,13 +109,19 @@ graph TD
     
     PROD_PR -->|After approval| PROD_DEPLOY[🏭 Production Environment]
     
-    style TRAINING fill:#fff3e0
-    style KFP_RUN fill:#e8f5e8
-    style ARTIFACTS fill:#f1f8e9
-    style MODELCAR fill:#e1f5fe
-    style GITOPS fill:#f3e5f5
-    style TEST_DEPLOY fill:#e1f5fe
-    style PROD_DEPLOY fill:#ffebee
+    style TRAINING fill:#fff2cc
+    style CONFIG fill:#cce7ff
+    style KFP_RUN fill:#d5e8d4
+    style ARTIFACTS fill:#ffffff
+    style SECURITY fill:#ffe6cc
+    style MODELCAR fill:#ffffff
+    style IMG_SCAN fill:#ffe6cc
+    style IMG_SIGN fill:#ffe6cc
+    style SBOM fill:#ffe6cc
+    style GITOPS fill:#cce7ff
+    style TEST_DEPLOY fill:#e1c4ff
+    style PROD_PR fill:#e1c4ff
+    style PROD_DEPLOY fill:#e1c4ff
 ```
 
 ## 🏗️ Repository Integration
