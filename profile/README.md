@@ -29,6 +29,7 @@ Our platform supports intelligent, event-driven workflows:
 **When**: Model configs change → **Result**: Automated model training (on a specific training pipeline version) & deployment
 
 ![Continuous Training workflow](images/image-1.png)
+![Continuous Training workflow](images/image-1.png)
 
 ### 3️⃣ Model Updates
 
